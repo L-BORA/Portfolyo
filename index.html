@@ -743,6 +743,73 @@
           font-size: 0.75rem;
         }
       }
+
+      /* Kategori etiketi: kartın üst çizgisinin üstünde, arka planla kesilmiş gibi */
+      .card-label {
+        position: absolute;
+        top: -14px;
+        left: 2rem;
+        transform: translateY(-50%);
+        z-index: 3;
+        background: var(--bg);
+        padding: 0 0.7rem;
+        font-size: 0.68rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--muted);
+        line-height: 1.4;
+      }
+
+      /* Tarih satırı: kartın içinde, başlığın üstünde */
+      .card .meta {
+        font-size: 0.72rem;
+        letter-spacing: 0.04em;
+        color: var(--muted);
+        margin-bottom: 0;
+      }
+
+      @media (max-width: 720px) {
+        .card-label {
+          left: 1.3rem;
+        }
+      }
+      /* Tüm projeler ekranı: kartlar ekrana sığsın, yatay kaydırma olmasın */
+      html,
+      body {
+        overflow-x: hidden;
+      }
+      .overlay {
+        overflow-x: hidden;
+      }
+      .all-grid .card.static {
+        width: 100%;
+        height: auto;
+        min-height: 440px;
+      }
+      .all-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      /* Kaydırma çubukları: temayla uyumlu, siyah zemin ve koyu gri tutamak */
+      html,
+      .overlay {
+        scrollbar-width: thin;
+        scrollbar-color: #33353a #000000;
+      }
+      ::-webkit-scrollbar {
+        width: 8px;
+        height: 8px;
+      }
+      ::-webkit-scrollbar-track,
+      ::-webkit-scrollbar-corner {
+        background: #000000;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #33353a;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: #55575d;
+      }
     </style>
   </head>
   <body>
@@ -874,6 +941,8 @@
       /* ===== 1. Proje verisi: yeni proje eklemek için bu listeye kopyala-yapıştır yap ===== */
       const projects = [
         {
+          category: "Kişisel projem",
+          date: "Yapım: 8 Kasım 2026 · Son güncelleme: 27 Kasım 2026",
           title: "Bütçe Takibi",
           description:
             "Gelir, gider ve kredi kartı limitlerini takip eden, grafikli bütçe uygulaması.",
@@ -881,6 +950,8 @@
           demo: "https://l-bora.github.io/butce-takibi.html",
         },
         {
+          category: "Kişisel projem",
+          date: "Yapım: 25 Kasım 2026 · Son güncelleme: 29 Kasım 2026",
           title: "FOCUS",
           description:
             "Gün boyu vakit ayırdığınız işlere harcadığınız süreyi takip edin ve kendinize yapılacaklar listesi oluşturup zamanınızı siz yönetin.",
@@ -888,6 +959,8 @@
           demo: "https://l-bora.github.io/StudyTracker/",
         },
         {
+          category: "Kişisel projem",
+          date: "Yapım: 27 Kasım 2026 · Son güncelleme: 28 Kasım 2026",
           title: "Skor Tablosu",
           description:
             "Sevdiklerinizle 101 okey oynarken kağıt kalem ve matematik becerilerinizi kullanmanıza gerek kalmadan skor takibini yapabileceğiniz bir uygulama.",
@@ -895,6 +968,8 @@
           demo: "https://l-bora.github.io/SkorTablosu/",
         },
         {
+          category: "Kişisel projem",
+          date: "Yapım: 28 Haziran 2024 · Son güncelleme: 23 Ekim 2026",
           title: "FUENTE",
           description:
             "Bir restoran için tasarlanmış, sade ve düzenli tanıtım sitesi.",
@@ -902,6 +977,8 @@
           demo: "https://l-bora.github.io/fuente",
         },
         {
+          category: "Üniversite projem",
+          date: "Yapım: 22 Ekim 2026 · Son güncelleme: 22 Ekim 2026",
           title: "Gravity World",
           description:
             "3D dünya üzerinde ülkelerin yerçekimi değerini gösteren etkileşimli site.",
@@ -909,13 +986,17 @@
           demo: "https://l-bora.github.io/dunyaYercekimiCalismasi",
         },
         {
+          category: "Üniversite projem",
+          date: "Yapım: 22 Ekim 2026 · Son güncelleme: 16 Kasım 2026",
           title: "Gravity Solar",
           description:
             "3D güneş sistemi üzerinde ülkelerin ve diğer gezegenlerin yerçekimi değerini gösteren etkileşimli site.",
           tags: ["HTML", "CSS", "JavaScript", "Three.js"],
-          demo: " https://l-bora.github.io/gunesSistemi/",
+          demo: "https://l-bora.github.io/gunesSistemi/",
         },
         {
+          category: "Üniversite projem",
+          date: "Yapım: 25 Ekim 2026 · Son güncelleme: 25 Ekim 2026",
           title: "Asansör Fiziği",
           description:
             "Asansörde hareket eden bir nesnenin ivmeye bağlı görünür ağırlık değişimini gösteren simülasyon.",
@@ -935,9 +1016,11 @@
       // Her projenin kart içeriği (karusel ve tüm projeler ekranında aynı)
       function cardHTML(p) {
         return `
+        ${p.category ? `<span class="card-label">${p.category}</span>` : ""}
         <h3>${p.title}</h3>
         <p>${p.description}</p>
         <div class="tags">${p.tags.map((t) => `<span>${t}</span>`).join("")}</div>
+        ${p.date ? `<p class="meta">${p.date}</p>` : ""}
         <a class="demo-btn" href="${p.demo}" target="_blank" rel="noopener">Uygulamayı çalıştır</a>
       `;
       }
